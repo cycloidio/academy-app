@@ -32,6 +32,11 @@ spec:
               value: {{ .Chart.Name | quote }}
             - name: ENVIRONMENT
               value: {{ .Values.environment | quote }}
+            # The page shows which replica answered: the pod's own name, from the Downward API.
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
           ports:
             - name: http
               containerPort: 8080

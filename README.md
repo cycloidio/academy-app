@@ -1,7 +1,8 @@
 # academy-app
 
-The sample web application of the Cycloid Academy missions. It shows a message, the commit its image was built from
-and the environment it runs in, so you can see each change you push reach the running application.
+The sample web application of the Cycloid Academy missions. It shows a message, the commit its image was built from,
+the environment it runs in and the replica that answered, so you can see each change you push reach the running
+application, and each replica answer in turn once there are several.
 
 ## What is in this repository
 
@@ -49,4 +50,5 @@ Then open http://localhost:8080/.
 | `MESSAGE` | `Hello from Cycloid Academy` | The title of the page |
 | `ENVIRONMENT` | `unknown` | The environment name shown on the page |
 | `COMMIT` | set at build time | The commit the image was built from |
+| `POD_NAME` | the container's hostname | The replica shown on the page. The chart sets it to the pod's name |
 | `PORT` | `8080` | The port the app listens on |
