@@ -1,5 +1,5 @@
-// The page the missions check: a message, the commit the image was built from and the environment
-// it runs in. No dependency: node:http only.
+// The page the missions check: a message, the commit the image was built from, the environment it
+// runs in and the replica that answered. No dependency: node:http only.
 
 const escapeHtml = (text) =>
   String(text).replace(
@@ -13,10 +13,12 @@ export function readConfig(env = process.env) {
     message: env.MESSAGE || 'Hello from Cycloid Academy',
     commit: env.COMMIT || 'unknown',
     environment: env.ENVIRONMENT || 'unknown',
+    // The pod's name: the chart passes it (POD_NAME); a container's HOSTNAME is the fallback.
+    replica: env.POD_NAME || env.HOSTNAME || 'unknown',
   }
 }
 
-export function renderPage({ service = 'academy-app', message, commit, environment }) {
+export function renderPage({ service = 'academy-app', message, commit, environment, replica = 'unknown' }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -37,6 +39,7 @@ export function renderPage({ service = 'academy-app', message, commit, environme
   <dt>Service</dt><dd><code id="service">${escapeHtml(service)}</code></dd>
   <dt>Commit</dt><dd><code id="commit">${escapeHtml(commit)}</code></dd>
   <dt>Environment</dt><dd><code id="environment">${escapeHtml(environment)}</code></dd>
+  <dt>Replica</dt><dd><code id="replica">${escapeHtml(replica)}</code></dd>
 </dl>
 </body>
 </html>
